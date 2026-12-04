@@ -34,5 +34,5 @@ export default {async fetch(request,env){const url=new URL(request.url);if(url.p
 '''
 (p/'worker').mkdir(exist_ok=True);(p/'worker/index.js').write_text(worker)
 (p/'dist/server').mkdir(parents=True,exist_ok=True);(p/'dist/server/index.js').write_text(worker)
-manifest=json.loads((p/'.openai/hosting.json').read_text());manifest.update({'r2':['BUCKET']});(p/'.openai/hosting.json').write_text(json.dumps(manifest,indent=2));(p/'dist/.openai').mkdir(exist_ok=True);(p/'dist/.openai/hosting.json').write_text(json.dumps(manifest))
+manifest=json.loads((p/'.openai/hosting.json').read_text());manifest.update({'r2':'BUCKET'});(p/'.openai/hosting.json').write_text(json.dumps(manifest,indent=2));(p/'dist/.openai').mkdir(exist_ok=True);(p/'dist/.openai/hosting.json').write_text(json.dumps(manifest))
 (p/'package.json').write_text(json.dumps({'name':'sanjeevani-homeo','private':True,'type':'module','scripts':{'build':'python3 build.py','check':'node --check worker/index.js'}}))
